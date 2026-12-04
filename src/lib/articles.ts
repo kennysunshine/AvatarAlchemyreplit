@@ -61,7 +61,8 @@ export function articleSchema(a: Article) {
             "@type": "Article",
             headline: a.title,
             description: a.description,
-            datePublished: a.date,
+            // Google wants a full datetime with timezone; midnight UK time (GMT) on the front-matter date.
+            datePublished: `${a.date}T00:00:00+00:00`,
             mainEntityOfPage: url,
             url,
             image: `${SITE_URL}/avatar-alchemy-logo.png`,
