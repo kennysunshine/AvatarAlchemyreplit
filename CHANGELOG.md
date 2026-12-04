@@ -1,5 +1,12 @@
 # Changelog
 
+## [Unreleased] — branch `youtube-videos`
+
+### Added
+- Video & AI Avatars page: a "My YouTube channel" section with Kenny's trailer (large) and three more of his avatar videos, plus "Subscribe on YouTube" (opens the subscribe prompt) and "See all videos" buttons. Videos are click-to-play: the thumbnail shows first and YouTube only loads when clicked, using youtube-nocookie.com.
+- Footer (both sites): a YouTube link to the channel.
+- Still to add when the links arrive: the Brighton Aquarium documentary, David Alderton's Vimeo video, and the NotebookLM insurance video (once the client agrees).
+
 ## [Unreleased] — branch `ai-visibility-updates`: AI visibility and pricing updates
 
 - Programmatic SEO now has a 6-month minimum: "£3,000 build, then £1,000/month. 6-month minimum, then rolling monthly. You keep every page built." (`/pricing`, FAQ, shared prices note).

@@ -3,7 +3,12 @@ import { Check, Mail } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { VideoSection } from "@/components/VideoSection";
-import { CONTACT_EMAIL } from "@/components/shared/site-links";
+import { CONTACT_EMAIL, YOUTUBE_CHANNEL, YOUTUBE_SUBSCRIBE } from "@/components/shared/site-links";
+import { YouTubeLite } from "@/components/YouTubeLite";
+
+// Kenny's own videos from his YouTube channel. The trailer is shown large; add or remove IDs here.
+const CHANNEL_TRAILER = "A6qsTV4umBE";
+const CHANNEL_VIDEOS = ["COLYqvpWn-A", "f8p1P-i2Knc", "g5SrzSg84v4"];
 
 const DESCRIPTION =
     "Digital Twins (AI video presenters made from you) and video repurposing: long videos turned into short vertical clips for TikTok, Instagram Reels, Facebook Reels and YouTube Shorts.";
@@ -69,6 +74,33 @@ export default function VideoPage() {
                     <p className="text-xl text-slate-400 leading-relaxed font-light">
                         Two services: Digital Twins, an AI presenter made from you, and the Content Lab, which turns your long videos into short clips.
                     </p>
+                </div>
+            </section>
+
+            {/* Kenny's YouTube channel */}
+            <section id="youtube" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20">
+                <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-10">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-3">My YouTube channel</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">See my own Digital Twin at work</h2>
+                        <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                            These videos from my channel are made with an AI avatar of me. Start with the trailer.
+                        </p>
+                    </div>
+                    <YouTubeLite id={CHANNEL_TRAILER} label="Channel trailer: AI clones" large />
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4">
+                        {CHANNEL_VIDEOS.map((id, n) => (
+                            <YouTubeLite key={id} id={id} label={`Video ${n + 1} from Kenny Swann's YouTube channel`} />
+                        ))}
+                    </div>
+                    <div className="flex flex-col sm:flex-row justify-center gap-4 mt-10">
+                        <a href={YOUTUBE_SUBSCRIBE} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-3.5 font-bold rounded-full text-white bg-red-600 hover:bg-red-700 transition-colors">
+                            Subscribe on YouTube
+                        </a>
+                        <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-3.5 rounded-full text-white border border-white/10 hover:bg-white/5 transition-colors">
+                            See all videos
+                        </a>
+                    </div>
                 </div>
             </section>
 

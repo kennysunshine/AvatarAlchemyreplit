@@ -1,5 +1,5 @@
 // SHARED between avatar-alchemy.com and pseo.avatar-alchemy.com. Keep identical in both repos.
-import { CONTACT_EMAIL, LOCATION_LINE, NOT_AFFILIATED, TRADING_NAME, mainHref } from "./site-links";
+import { CONTACT_EMAIL, LOCATION_LINE, NOT_AFFILIATED, TRADING_NAME, YOUTUBE_CHANNEL, mainHref } from "./site-links";
 
 export function SiteFooter() {
     return (
@@ -19,6 +19,8 @@ export function SiteFooter() {
                     <span className="text-slate-600 mx-2">·</span>
                     {/* Each site links to its own privacy page */}
                     <a href="/privacy" className="text-slate-400 hover:text-white">Privacy</a>
+                    <span className="text-slate-600 mx-2">·</span>
+                    <a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white">YouTube</a>
                 </p>
                 <p className="text-sm text-slate-600">
                     © {new Date().getFullYear()} {TRADING_NAME}. All rights reserved.
