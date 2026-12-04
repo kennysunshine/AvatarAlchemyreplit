@@ -5,12 +5,16 @@ import { Footer } from "@/components/Footer";
 import { VideoSection } from "@/components/VideoSection";
 import { CONTACT_EMAIL, YOUTUBE_CHANNEL, YOUTUBE_SUBSCRIBE } from "@/components/shared/site-links";
 import { YouTubeLite } from "@/components/YouTubeLite";
+import { VimeoEmbed } from "@/components/VimeoEmbed";
 
 // Kenny's own videos from his YouTube channel. The trailer is shown large; add or remove IDs here.
 const CHANNEL_TRAILER = "A6qsTV4umBE";
 const CHANNEL_VIDEOS = ["COLYqvpWn-A", "f8p1P-i2Knc", "g5SrzSg84v4"];
 // Brighton Aquarium documentary (unlisted on YouTube; embedding does not make it public in search).
 const DOCUMENTARY = "D5hI8gjHp5Q";
+// Explainer made with NotebookLM for an insurance client, through David Alderton (private Vimeo link).
+// TODO before going live: Kenny to confirm the client is happy for it to be shown. The client is not named.
+const EXPLAINER = { id: "1219006222", hash: "a1f41bf612" };
 
 const DESCRIPTION =
     "Digital Twins (AI video presenters made from you) and video repurposing: long videos turned into short vertical clips for TikTok, Instagram Reels, Facebook Reels and YouTube Shorts.";
@@ -117,6 +121,15 @@ export default function VideoPage() {
                         </p>
                     </div>
                     <YouTubeLite id={DOCUMENTARY} label="Brighton Aquarium: a documentary by Kenny Swann and David Alderton" large />
+
+                    <div className="text-center mt-16 mb-10">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-3">Explainer video</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">An explainer for an insurance client</h2>
+                        <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                            Made with Google&apos;s NotebookLM, through David Alderton.
+                        </p>
+                    </div>
+                    <VimeoEmbed id={EXPLAINER.id} hash={EXPLAINER.hash} label="Explainer video for an insurance client" />
                 </div>
             </section>
 
