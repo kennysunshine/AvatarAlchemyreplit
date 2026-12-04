@@ -6,7 +6,7 @@
 - Video & AI Avatars page: a "My YouTube channel" section with Kenny's trailer (large) and three more of his avatar videos, plus "Subscribe on YouTube" (opens the subscribe prompt) and "See all videos" buttons. Videos are click-to-play: the thumbnail shows first and YouTube only loads when clicked, using youtube-nocookie.com.
 - Footer (both sites): a YouTube link to the channel.
 - Video & AI Avatars page: the Brighton Aquarium documentary (30 minutes, made with David Alderton) in its own "Long-form video" section, click-to-play. It stays unlisted on YouTube.
-- Video & AI Avatars page: the NotebookLM explainer for an insurance client (via David Alderton), embedded from a private Vimeo link. The client is not named. **Must not go live until Kenny confirms the client agrees.**
+- Video & AI Avatars page: an insurance explainer made with NotebookLM (through David Alderton), embedded from a private Vimeo link. Kenny owns the rights, and no client is named.
 - Still to add: David Alderton's own Vimeo video, and a line about David.
 
 ## [Unreleased] — branch `ai-visibility-updates`: AI visibility and pricing updates

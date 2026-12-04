@@ -12,8 +12,7 @@ const CHANNEL_TRAILER = "A6qsTV4umBE";
 const CHANNEL_VIDEOS = ["COLYqvpWn-A", "f8p1P-i2Knc", "g5SrzSg84v4"];
 // Brighton Aquarium documentary (unlisted on YouTube; embedding does not make it public in search).
 const DOCUMENTARY = "D5hI8gjHp5Q";
-// Explainer made with NotebookLM for an insurance client, through David Alderton (private Vimeo link).
-// TODO before going live: Kenny to confirm the client is happy for it to be shown. The client is not named.
+// Insurance explainer made with NotebookLM, through David Alderton (private Vimeo link). Kenny and David own the rights.
 const EXPLAINER = { id: "1219006222", hash: "a1f41bf612" };
 
 const DESCRIPTION =
@@ -124,12 +123,12 @@ export default function VideoPage() {
 
                     <div className="text-center mt-16 mb-10">
                         <p className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-3">Explainer video</p>
-                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">An explainer for an insurance client</h2>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">An insurance explainer</h2>
                         <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
                             Made with Google&apos;s NotebookLM, through David Alderton.
                         </p>
                     </div>
-                    <VimeoEmbed id={EXPLAINER.id} hash={EXPLAINER.hash} label="Explainer video for an insurance client" />
+                    <VimeoEmbed id={EXPLAINER.id} hash={EXPLAINER.hash} label="Insurance explainer video" />
                 </div>
             </section>
 
