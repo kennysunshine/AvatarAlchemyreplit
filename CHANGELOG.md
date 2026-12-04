@@ -7,6 +7,9 @@
 - Footer (both sites): a YouTube link to the channel.
 - Video & AI Avatars page: the Brighton Aquarium documentary (30 minutes, made with David Alderton) in its own "Long-form video" section, click-to-play. It stays unlisted on YouTube.
 - Video & AI Avatars page: an insurance explainer made with NotebookLM (through David Alderton), embedded from a private Vimeo link. Kenny owns the rights, and no client is named.
+### Removed
+- The "Meet Tom" AI presenter section on the Video & AI Avatars page, plus its three video files (about 55 MB). Kenny's own avatar videos now show the Digital Twin instead. The FAQ answer that mentioned Tom now points to the Video & AI Avatars page.
+
 - Still to add: David Alderton's own Vimeo video, and a line about David.
 
 ## [Unreleased] — branch `ai-visibility-updates`: AI visibility and pricing updates

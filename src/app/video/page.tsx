@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Check, Mail } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { VideoSection } from "@/components/VideoSection";
 import { CONTACT_EMAIL, YOUTUBE_CHANNEL, YOUTUBE_SUBSCRIBE } from "@/components/shared/site-links";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { VimeoEmbed } from "@/components/VimeoEmbed";
@@ -155,8 +154,6 @@ export default function VideoPage() {
                     </div>
                 </section>
             ))}
-
-            <VideoSection />
 
             <Footer />
         </main>
