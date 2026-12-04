@@ -1,7 +1,17 @@
 import { ArrowRight, Clock } from 'lucide-react';
+import { articles, formatDate } from '@/lib/articles';
 
 export function Blog() {
     const posts = [
+        // Newest first: Markdown articles from src/content/blog (excerpt = the article's own description).
+        ...articles.map((a) => ({
+            category: "Guide",
+            readTime: `${Math.ceil(a.html.replace(/<[^>]+>/g, " ").split(/\s+/).length / 200)} min read`,
+            title: a.title,
+            excerpt: a.description,
+            date: formatDate(a.date),
+            link: `/blog/${a.slug}`,
+        })),
         {
             category: "AI Search",
             readTime: "5 min read",

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { JsonLd } from "@/components/JsonLd";
+import { aiVisibilityService, pseoService } from "@/lib/site";
 import { CTA_HREF, CTA_LABEL, PRICES, gbp, mainHref, pseoHref } from "@/components/shared/site-links";
 
 const DESCRIPTION =
-    "AI Visibility from £395/month (6-month minimum) or £495/month (3-month minimum). Programmatic SEO: £3,000 build plus £1,000/month, rolling monthly. No setup fee.";
+    "AI Visibility from £395/month (6-month minimum) or £495/month (3-month minimum). Programmatic SEO: £3,000 build, then £1,000/month. 6-month minimum, then rolling monthly. You keep every page built.";
 
 export const metadata: Metadata = {
     title: "Pricing",
@@ -56,7 +58,7 @@ const cards: Card[] = [
         name: "Programmatic SEO",
         price: gbp(PRICES.pseoBuild),
         unit: " build",
-        terms: [`Then ${gbp(PRICES.pseoMonthly)}/month, rolling monthly`, "Keep every page built"],
+        terms: [`Then ${gbp(PRICES.pseoMonthly)}/month`, "6-month minimum, then rolling monthly", "You keep every page built"],
         includes: [
             "Includes everything in AI Visibility",
             "A search map for your business",
@@ -71,6 +73,7 @@ const cards: Card[] = [
 export default function PricingPage() {
     return (
         <main className="min-h-screen bg-[#070b14] text-slate-300">
+            <JsonLd data={{ "@context": "https://schema.org", "@graph": [aiVisibilityService, pseoService] }} />
             <Navbar />
             <section className="pt-36 pb-20 sm:pt-44 sm:pb-24 px-4 sm:px-6 lg:px-8">
                 <div className="max-w-6xl mx-auto">

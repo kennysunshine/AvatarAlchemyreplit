@@ -1,4 +1,4 @@
-import { SITE_URL, BUSINESS_NAME } from "./site";
+import { SITE_URL, AREA_SERVED, PROVIDER } from "./site";
 
 /**
  * Service pages. Wording comes from Kenny's notes (see docs/service-page-notes.md) and from text already on the
@@ -91,7 +91,7 @@ export function serviceSchema(s: Service) {
         description: s.metaDescription,
         url: `${SITE_URL}/services/${s.slug}`,
         serviceType: s.name,
-        areaServed: "Worldwide",
-        provider: { "@id": `${SITE_URL}/#business`, "@type": "LocalBusiness", name: BUSINESS_NAME },
+        areaServed: AREA_SERVED,
+        provider: PROVIDER,
     };
 }

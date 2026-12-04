@@ -22,6 +22,18 @@ export const faqs: { q: string; a: string }[] = [
     },
     {
         q: "Why is there a minimum term?",
-        a: "This work usually takes a few months to show, so the minimum gives it time to work. AI Visibility has a 6-month minimum at the lower price or a 3-month minimum at the higher price. After that, it's rolling monthly and you can stop at any time. The Programmatic SEO monthly plan is rolling from the start, and you keep every page built.",
+        a: "This work usually takes a few months to show, so the minimum gives it time to work. AI Visibility has a 6-month minimum at the lower price or a 3-month minimum at the higher price. Programmatic SEO is £3,000 build, then £1,000/month, with a 6-month minimum. After the minimum, both are rolling monthly and you can stop at any time. You keep every page built.",
     },
 ];
+
+export function faqPageSchema(list: { q: string; a: string }[]) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: list.map(({ q, a }) => ({
+            "@type": "Question",
+            name: q,
+            acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+    };
+}

@@ -1,5 +1,5 @@
 // SHARED between avatar-alchemy.com and pseo.avatar-alchemy.com. Keep identical in both repos.
-import { CONTACT_EMAIL, LOCATION, TRADING_NAME, mainHref } from "./site-links";
+import { CONTACT_EMAIL, LOCATION_LINE, NOT_AFFILIATED, TRADING_NAME, mainHref } from "./site-links";
 
 export function SiteFooter() {
     return (
@@ -11,8 +11,9 @@ export function SiteFooter() {
                     <span className="font-bold text-white">{TRADING_NAME}</span>
                 </a>
                 <p className="text-sm text-slate-400">
-                    Trading as {TRADING_NAME} · {LOCATION}
+                    Trading as {TRADING_NAME}
                 </p>
+                <p className="text-sm text-slate-400 max-w-xl">{LOCATION_LINE}</p>
                 <p className="text-sm">
                     <a href={`mailto:${CONTACT_EMAIL}`} className="text-blue-400 hover:text-blue-300">{CONTACT_EMAIL}</a>
                     <span className="text-slate-600 mx-2">·</span>
@@ -22,6 +23,7 @@ export function SiteFooter() {
                 <p className="text-sm text-slate-600">
                     © {new Date().getFullYear()} {TRADING_NAME}. All rights reserved.
                 </p>
+                <p className="text-xs text-slate-600">{NOT_AFFILIATED}</p>
             </div>
         </footer>
     );

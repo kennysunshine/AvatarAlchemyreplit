@@ -1,37 +1,99 @@
 // Single source for the site's address and the business details search engines read.
+import { AREAS, PRICES, PSEO_URL } from "@/components/shared/site-links";
+
 export const SITE_URL = "https://www.avatar-alchemy.com";
 export const BUSINESS_NAME = "Avatar Alchemy";
 export const SITE_DESCRIPTION =
-    "Websites, Google visibility and AI search for local businesses worldwide, from a base in the South West of the UK.";
+    "Websites, Google visibility and AI search for local businesses across the UK, from a base in Wells, Somerset.";
 
-// Business details read by Google and AI tools (schema.org LocalBusiness).
-// Confirmed by Kenny: phone, email (kenny.swann@), Mon–Sat 9–5 hours. No price range on purpose (removed at Kenny's request).
+export const BUSINESS_ID = `${SITE_URL}/#business`;
+export const FOUNDER_ID = `${SITE_URL}/#kenny-swann`;
+
+// Matches the footer line (LOCATION_LINE): the listed towns plus the UK.
+export const AREA_SERVED = [
+    ...AREAS.map((name) => ({ "@type": "City", name })),
+    { "@type": "Country", name: "United Kingdom" },
+];
+
+/** Reference to the business, for `provider` on Service schema. */
+export const PROVIDER = { "@id": BUSINESS_ID, "@type": "ProfessionalService", name: BUSINESS_NAME };
+
+// Business details read by Google and AI tools (schema.org ProfessionalService + founder).
+// Confirmed by Kenny: phone, email (kenny.swann@), Mon–Fri 9–5 hours. No price range on purpose (removed at Kenny's request).
 export const businessSchema = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/#business`,
-    name: BUSINESS_NAME,
-    url: SITE_URL,
-    telephone: "+447856430336",
-    email: "kenny.swann@avatar-alchemy.com",
-    image: `${SITE_URL}/avatar-alchemy-logo.png`,
-    logo: `${SITE_URL}/avatar-alchemy-logo.png`,
-    description: SITE_DESCRIPTION,
-    // No street address or town on purpose: Kenny wants only the county shown. Clients are served worldwide.
-    address: {
-        "@type": "PostalAddress",
-        addressRegion: "Somerset",
-        addressCountry: "GB",
-    },
-    areaServed: "Worldwide",
-    sameAs: ["https://www.facebook.com/profile.php?id=61551733191534", "https://www.linkedin.com/company/avataralchemy/"],
-    openingHoursSpecification: [
+    "@graph": [
         {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-            opens: "09:00",
-            closes: "17:00",
+            "@type": "ProfessionalService",
+            "@id": BUSINESS_ID,
+            name: BUSINESS_NAME,
+            url: SITE_URL,
+            telephone: "+447856430336",
+            email: "kenny.swann@avatar-alchemy.com",
+            image: `${SITE_URL}/avatar-alchemy-logo.png`,
+            logo: `${SITE_URL}/avatar-alchemy-logo.png`,
+            description: SITE_DESCRIPTION,
+            founder: { "@id": FOUNDER_ID },
+            // Service-area business: town and county only, no street address.
+            address: {
+                "@type": "PostalAddress",
+                addressLocality: "Wells",
+                addressRegion: "Somerset",
+                addressCountry: "GB",
+            },
+            areaServed: AREA_SERVED,
+            sameAs: [
+                "https://www.linkedin.com/company/avataralchemy/",
+                "https://www.facebook.com/profile.php?id=61551733191534",
+                "https://www.youtube.com/@KennyswannAI",
+            ],
+            openingHoursSpecification: [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+                    opens: "09:00",
+                    closes: "17:00",
+                },
+            ],
         },
+        {
+            "@type": "Person",
+            "@id": FOUNDER_ID,
+            name: "Kenny Swann",
+            url: `${SITE_URL}/#about`,
+            worksFor: { "@id": BUSINESS_ID },
+        },
+    ],
+};
+
+export const AI_VISIBILITY_DESCRIPTION =
+    "Make sure Google, ChatGPT, Gemini and Perplexity can clearly identify your business and trust it enough to recommend. From £395/month, no setup fee.";
+
+export const aiVisibilityService = {
+    "@type": "Service",
+    name: "AI Visibility",
+    description: AI_VISIBILITY_DESCRIPTION,
+    url: `${SITE_URL}/ai-visibility`,
+    serviceType: "AI search and Google visibility",
+    areaServed: AREA_SERVED,
+    provider: PROVIDER,
+    offers: [
+        { "@type": "Offer", name: "AI Visibility, 6-month plan", price: PRICES.aiVisibility6, priceCurrency: "GBP", description: "Per month, 6-month minimum, then rolling monthly" },
+        { "@type": "Offer", name: "AI Visibility, 3-month plan", price: PRICES.aiVisibility3, priceCurrency: "GBP", description: "Per month, 3-month minimum, then rolling monthly" },
+    ],
+};
+
+export const pseoService = {
+    "@type": "Service",
+    name: "Programmatic SEO",
+    description: "£3,000 build, then £1,000/month. 6-month minimum, then rolling monthly. You keep every page built. Includes everything in AI Visibility.",
+    url: `${PSEO_URL}/`,
+    serviceType: "Programmatic SEO",
+    areaServed: AREA_SERVED,
+    provider: PROVIDER,
+    offers: [
+        { "@type": "Offer", name: "Programmatic SEO build", price: PRICES.pseoBuild, priceCurrency: "GBP", description: "One-off build" },
+        { "@type": "Offer", name: "Programmatic SEO monthly plan", price: PRICES.pseoMonthly, priceCurrency: "GBP", description: "Per month, 6-month minimum, then rolling monthly" },
     ],
 };
 

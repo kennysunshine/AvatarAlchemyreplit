@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] — branch `ai-visibility-updates`: AI visibility and pricing updates
+
+- Programmatic SEO now has a 6-month minimum: "£3,000 build, then £1,000/month. 6-month minimum, then rolling monthly. You keep every page built." (`/pricing`, FAQ, shared prices note).
+- Footer: "Based in Wells, Somerset. Serving Wells, Glastonbury, Street, Shepton Mallet, Bath, Bristol and businesses across the UK." plus "not affiliated with avataralchemy.net" in small text. About text now says Wells, Somerset and across the UK.
+- Schema: ProfessionalService + Person (Kenny Swann, founder) with town Wells, areaServed = footer towns + United Kingdom, YouTube added to sameAs, hours Mon–Fri 9–5. Service schema on `/pricing` (both services); FAQPage on service pages that show FAQs.
+- New `/llms.txt`.
+- Two articles published from Markdown (`src/content/blog/`) at `/blog/how-a-local-tradesperson-gets-recommended-by-chatgpt` and `/blog/ai-visibility-agency-or-diy`, with Article + FAQPage schema, on the homepage blog list and in the sitemap. Adds `marked` (already installed via mermaid).
+
 ## 2026-11-16 — branch `one-story`, Steps 2–7: one story, two ways to buy (live)
 
 ### Homepage (Step 2)

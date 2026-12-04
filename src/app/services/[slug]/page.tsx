@@ -8,7 +8,7 @@ import { VideoSection } from "@/components/VideoSection";
 import { JsonLd } from "@/components/JsonLd";
 import { Placeholder } from "@/components/LegalPage";
 import { services, getService, serviceSchema, type Service } from "@/lib/services";
-import { faqs } from "@/lib/faqs";
+import { faqs, faqPageSchema } from "@/lib/faqs";
 import { blogPosts } from "@/lib/site";
 import { CTA_HREF, CTA_LABEL } from "@/components/shared/site-links";
 
@@ -56,6 +56,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
     return (
         <main className="min-h-screen bg-[#070b14] text-white">
             <JsonLd data={serviceSchema(s)} />
+            {relatedFaqs.length > 0 && <JsonLd data={faqPageSchema(relatedFaqs)} />}
             <Navbar />
 
             <article className="pt-32 pb-12 px-6 max-w-3xl mx-auto">

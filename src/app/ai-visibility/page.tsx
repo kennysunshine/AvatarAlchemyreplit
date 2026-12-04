@@ -3,11 +3,10 @@ import { ArrowRight, Check, X } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { SITE_URL, BUSINESS_NAME } from "@/lib/site";
+import { AI_VISIBILITY_DESCRIPTION, aiVisibilityService } from "@/lib/site";
 import { CTA_HREF, CTA_LABEL, PRICES, gbp, mainHref, pseoHref } from "@/components/shared/site-links";
 
-const DESCRIPTION =
-    "Make sure Google, ChatGPT, Gemini and Perplexity can clearly identify your business and trust it enough to recommend. From £395/month, no setup fee.";
+const DESCRIPTION = AI_VISIBILITY_DESCRIPTION;
 
 export const metadata: Metadata = {
     title: "AI Visibility",
@@ -45,20 +44,7 @@ const wontPromise = [
     "Made-up results. When a client has real numbers I can show, they will go here.",
 ];
 
-const serviceSchema = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: "AI Visibility",
-    description: DESCRIPTION,
-    url: `${SITE_URL}/ai-visibility`,
-    serviceType: "AI search and Google visibility",
-    areaServed: "Worldwide",
-    provider: { "@id": `${SITE_URL}/#business`, "@type": "LocalBusiness", name: BUSINESS_NAME },
-    offers: [
-        { "@type": "Offer", name: "AI Visibility, 6-month plan", price: PRICES.aiVisibility6, priceCurrency: "GBP", description: "Per month, 6-month minimum, then rolling monthly" },
-        { "@type": "Offer", name: "AI Visibility, 3-month plan", price: PRICES.aiVisibility3, priceCurrency: "GBP", description: "Per month, 3-month minimum, then rolling monthly" },
-    ],
-};
+const serviceSchema = { "@context": "https://schema.org", ...aiVisibilityService };
 
 function Heading({ eyebrow, title }: { eyebrow: string; title: string }) {
     return (
