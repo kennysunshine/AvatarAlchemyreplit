@@ -9,6 +9,8 @@ import { YouTubeLite } from "@/components/YouTubeLite";
 // Kenny's own videos from his YouTube channel. The trailer is shown large; add or remove IDs here.
 const CHANNEL_TRAILER = "A6qsTV4umBE";
 const CHANNEL_VIDEOS = ["COLYqvpWn-A", "f8p1P-i2Knc", "g5SrzSg84v4"];
+// Brighton Aquarium documentary (unlisted on YouTube; embedding does not make it public in search).
+const DOCUMENTARY = "D5hI8gjHp5Q";
 
 const DESCRIPTION =
     "Digital Twins (AI video presenters made from you) and video repurposing: long videos turned into short vertical clips for TikTok, Instagram Reels, Facebook Reels and YouTube Shorts.";
@@ -104,8 +106,22 @@ export default function VideoPage() {
                 </div>
             </section>
 
+            {/* Long-form example: Brighton Aquarium documentary */}
+            <section id="documentary" className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#0a0f1c] border-y border-white/5 scroll-mt-20">
+                <div className="max-w-5xl mx-auto">
+                    <div className="text-center mb-10">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-blue-400 mb-3">Long-form video</p>
+                        <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Brighton Aquarium: a documentary</h2>
+                        <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                            A 30-minute documentary I made with David Alderton. An example of the long-form work in the Content Lab.
+                        </p>
+                    </div>
+                    <YouTubeLite id={DOCUMENTARY} label="Brighton Aquarium: a documentary by Kenny Swann and David Alderton" large />
+                </div>
+            </section>
+
             {services.map((s, i) => (
-                <section key={s.id} id={s.id} className={`py-16 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20 ${i % 2 === 0 ? "bg-[#0a0f1c] border-y border-white/5" : ""}`}>
+                <section key={s.id} id={s.id} className={`py-16 sm:py-20 px-4 sm:px-6 lg:px-8 scroll-mt-20 ${i % 2 === 1 ? "bg-[#0a0f1c] border-y border-white/5" : ""}`}>
                     <div className="max-w-3xl mx-auto">
                         <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">{s.title}</h2>
                         <p className="text-xl text-slate-300 leading-relaxed mb-8">{s.intro}</p>
