@@ -7,6 +7,9 @@ export const THIS_SITE = "main" as "main" | "pseo";
 export const MAIN_URL = "https://www.avatar-alchemy.com";
 export const PSEO_URL = "https://pseo.avatar-alchemy.com";
 export const CONTACT_EMAIL = "kenny.swann@avatar-alchemy.com";
+// Kenny's YouTube channel (Kenny Swann AI)
+export const YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCEdRtlQsh0pNjSz4CeUZVFg";
+export const YOUTUBE_SUBSCRIBE = `${YOUTUBE_CHANNEL}?sub_confirmation=1`;
 export const TRADING_NAME = "Avatar Alchemy";
 // Towns named in the footer and in schema areaServed (main site). Keep in this order.
 export const AREAS = ["Wells", "Glastonbury", "Street", "Shepton Mallet", "Bath", "Bristol"];

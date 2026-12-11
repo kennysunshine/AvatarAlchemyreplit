@@ -29,7 +29,6 @@ export type Service = {
     /** indexes into src/lib/faqs.ts */
     faqIndexes: number[];
     blogSlugs: string[];
-    showDemoVideos?: boolean;
     prompts: Partial<Record<"intro" | "whoFor" | "problem" | "solution" | "included" | "howItWorks" | "pricing" | "example", string>>;
 };
 

@@ -9,6 +9,18 @@
 - Header and footer icon stay alt="" on purpose: it sits next to the words "Avatar Alchemy" in the same link, so it is decorative.
 - New build check (`scripts/check-img-alt.mjs`, run by `npm run build`): fails the build if any <img>/<Image> in src/, any image in a Markdown blog post, or any image in the built pages has no alt attribute. alt="" is allowed for decorative images.
 
+## [Unreleased] — branch `youtube-videos`
+
+### Added
+- Video & AI Avatars page: a "My YouTube channel" section with Kenny's trailer (large) and three more of his avatar videos, plus "Subscribe on YouTube" (opens the subscribe prompt) and "See all videos" buttons. Videos are click-to-play: the thumbnail shows first and YouTube only loads when clicked, using youtube-nocookie.com.
+- Footer (both sites): a YouTube link to the channel.
+- Video & AI Avatars page: the Brighton Aquarium documentary (30 minutes, made with David Alderton) in its own "Long-form video" section, click-to-play. It stays unlisted on YouTube.
+- Video & AI Avatars page: an insurance explainer made with NotebookLM (through David Alderton), embedded from a private Vimeo link. Kenny owns the rights, and no client is named.
+### Removed
+- The "Meet Tom" AI presenter section on the Video & AI Avatars page, plus its three video files (about 55 MB). Kenny's own avatar videos now show the Digital Twin instead. The FAQ answer that mentioned Tom now points to the Video & AI Avatars page.
+
+- Still to add: David Alderton's own Vimeo video, and a line about David.
+
 ## [Unreleased] — branch `ai-visibility-updates`: AI visibility and pricing updates
 
 - Programmatic SEO now has a 6-month minimum: "£3,000 build, then £1,000/month. 6-month minimum, then rolling monthly. You keep every page built." (`/pricing`, FAQ, shared prices note).

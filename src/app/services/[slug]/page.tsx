@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, ChevronDown } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
-import { VideoSection } from "@/components/VideoSection";
 import { JsonLd } from "@/components/JsonLd";
 import { Placeholder } from "@/components/LegalPage";
 import { services, getService, serviceSchema, type Service } from "@/lib/services";
@@ -146,7 +145,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
                 )}
             </article>
 
-            {s.showDemoVideos && <VideoSection />}
 
             <div className="px-6 max-w-3xl mx-auto pb-20">
                 {relatedFaqs.length > 0 && (

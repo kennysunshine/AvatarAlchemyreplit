@@ -6,7 +6,7 @@ export const faqs: { q: string; a: string }[] = [
     },
     {
         q: "What is a 'Digital Twin' or AI Avatar for business?",
-        a: "A Digital Twin is an AI-generated video presenter, often modelled on the business owner's own face and voice with their permission. Once it is set up, you can create new videos by supplying a script, without filming each one. Businesses use them for social media clips, explainer videos, training and versions of the same message in other languages. Tom, the presenter in the videos on this page, is an example of an AI presenter.",
+        a: "A Digital Twin is an AI-generated video presenter, often modelled on the business owner's own face and voice with their permission. Once it is set up, you can create new videos by supplying a script, without filming each one. Businesses use them for social media clips, explainer videos, training and versions of the same message in other languages. You can see examples made with my own Digital Twin on the Video & AI Avatars page.",
     },
     {
         q: "How much content do I need to start video repurposing?",
