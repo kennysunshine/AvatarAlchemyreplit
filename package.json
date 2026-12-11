@@ -4,9 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-img-alt.mjs && next build && node scripts/check-img-alt.mjs --html",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check:alt": "node scripts/check-img-alt.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

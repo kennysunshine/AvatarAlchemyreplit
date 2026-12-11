@@ -73,7 +73,7 @@ export const services: Service[] = [
         example: {
             text: "Avalon Tree Services, serving Glastonbury and beyond. We designed and built their website.",
             link: { href: "https://www.avalontreeservices.co.uk", label: "Visit avalontreeservices.co.uk" },
-            logo: { src: "/logos/avalon-tree-services.png", alt: "Avalon Tree Services" },
+            logo: { src: "/logos/avalon-tree-services.png", alt: "Avalon Tree Services logo" },
         },
         faqIndexes: [0],
         blogSlugs: ["local-business-ai-search"],

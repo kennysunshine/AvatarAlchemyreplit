@@ -1,19 +1,20 @@
 "use client";
 import { useState } from 'react';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import Image from 'next/image';
 
-const portfolioData: Record<string, { label: string; title: string; images: { src: string; alt: string }[]; video?: string; vimeo?: string }> = {
+const portfolioData: Record<string, { label: string; title: string; images: { src: string; alt: string; title?: string }[]; video?: string; vimeo?: string; hidden?: boolean }> = {
     // EHC Sports removed due to low resolution assets
     "Glastonbury Wellness": {
         label: "Wellness",
         title: "Glastonbury Wellness Centre",
         images: [
-            { src: "/portfolio/too-many-paths.png", alt: "Too Many Paths to Choose" },
-            { src: "/portfolio/your-path-to-peace.png", alt: "Your Path to Peace" },
+            { src: "/portfolio/too-many-paths.png", title: "Too Many Paths to Choose", alt: "Ad: hands sorting dried herbs and amethyst crystals on wood, headline 'Too many paths to choose?'" },
+            { src: "/portfolio/your-path-to-peace.png", title: "Your Path to Peace", alt: "Ad: woman in a yoga pose at sunset with Glastonbury Tor behind, headline 'Your path to peace, resourced.'" },
         ],
     },
+    // HIDDEN: these images 404 (they lived in the old Replit build's /assets). Re-upload them, update the src paths, then delete `hidden: true`.
     "Biochi": {
+        hidden: true,
         label: "Supplements",
         title: "Biochi Natural Supplements",
         images: [
@@ -25,7 +26,9 @@ const portfolioData: Record<string, { label: string; title: string; images: { sr
             { src: "https://www.avatar-alchemy.com/assets/The_Core_3_System_version_1_1768848502691-CHqRdMk3.png", alt: "The Core 3 System" },
         ],
     },
+    // HIDDEN: images missing, see the note on Biochi.
     "British Chelonia Group": {
+        hidden: true,
         label: "Conservation",
         title: "British Chelonia Group",
         images: [
@@ -34,7 +37,9 @@ const portfolioData: Record<string, { label: string; title: string; images: { sr
             { src: "https://www.avatar-alchemy.com/assets/Protecting_Chelonia_for_Generations_version_1_1768829321070-ChgJZnCV.png", alt: "Protecting Chelonia for Generations" },
         ],
     },
+    // HIDDEN: images missing, see the note on Biochi.
     "Pet Info Club": {
+        hidden: true,
         label: "Pets & History",
         title: "Pet Info Club / Museum",
         images: [
@@ -45,11 +50,11 @@ const portfolioData: Record<string, { label: string; title: string; images: { sr
     },
 };
 
-const categories = Object.keys(portfolioData);
+const categories = Object.keys(portfolioData).filter((cat) => !portfolioData[cat].hidden);
 
 export function Portfolio() {
     const [activeTab, setActiveTab] = useState(categories[0]);
-    const [selectedImage, setSelectedImage] = useState<string | null>(null);
+    const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null);
     const data = portfolioData[activeTab];
 
     return (
@@ -60,8 +65,8 @@ export function Portfolio() {
                     A selection of projects for clients and partners.
                 </p>
 
-                {/* Tabs */}
-                <div className="flex flex-wrap justify-center gap-2 mb-16">
+                {/* Tabs (only shown when there is more than one project to choose from) */}
+                {categories.length > 1 && <div className="flex flex-wrap justify-center gap-2 mb-16">
                     {categories.map((cat) => (
                         <button
                             key={cat}
@@ -74,14 +79,14 @@ export function Portfolio() {
                             {cat}
                         </button>
                     ))}
-                </div>
+                </div>}
 
                 {/* Portfolio Grid - Changed to Flex for centering/symmetry */}
                 <div className="flex flex-wrap justify-center gap-6 max-w-6xl mx-auto">
                     {data.images.map((img, idx) => (
                         <div
                             key={idx}
-                            onClick={() => setSelectedImage(img.src)}
+                            onClick={() => setSelectedImage(img)}
                             className="w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] bg-[#0d1527] rounded-2xl overflow-hidden border border-white/5 shadow-2xl group hover:-translate-y-2 transition-transform duration-500 cursor-pointer"
                         >
                             <div className="aspect-square relative overflow-hidden bg-black/50">
@@ -96,7 +101,7 @@ export function Portfolio() {
                             </div>
                             <div className="p-4 text-left">
                                 <span className="text-xs text-gray-500 uppercase tracking-widest mb-1 block">{data.label}</span>
-                                <p className="text-sm font-medium text-gray-300 truncate">{img.alt}</p>
+                                <p className="text-sm font-medium text-gray-300 truncate">{img.title ?? img.alt}</p>
                             </div>
                         </div>
                     ))}
@@ -151,8 +156,8 @@ export function Portfolio() {
                         <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                     <img
-                        src={selectedImage}
-                        alt="Full View"
+                        src={selectedImage.src}
+                        alt={selectedImage.alt}
                         className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
                         onClick={(e) => e.stopPropagation()} // Prevent closing when clicking the image itself
                     />

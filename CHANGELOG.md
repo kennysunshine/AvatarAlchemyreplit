@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased] — branch `alt-text-fixes`: image alt text
+
+- Homepage "Trusted by" logos: the second (looping) copy had alt="", which Bing Webmaster Tools flagged as 6 missing alts. Both copies now say "<Brand> logo"; the second copy stays aria-hidden so screen readers read the list once.
+- Portfolio: the two Glastonbury Wellness ads now have alt text describing the picture; the card caption keeps the short title. The full-size lightbox uses the image's own alt instead of "Full View".
+- Portfolio: Biochi, British Chelonia Group and Pet Info Club tabs are hidden (`hidden: true` in `Portfolio.tsx`) because their 11 images return 404. Code and alt text kept so they can be restored once the images are re-uploaded. With only Glastonbury Wellness left, the tab row is hidden.
+- Avalon Tree Services logo on the service page: alt is now "Avalon Tree Services logo".
+- Header and footer icon stay alt="" on purpose: it sits next to the words "Avatar Alchemy" in the same link, so it is decorative.
+- New build check (`scripts/check-img-alt.mjs`, run by `npm run build`): fails the build if any <img>/<Image> in src/, any image in a Markdown blog post, or any image in the built pages has no alt attribute. alt="" is allowed for decorative images.
+
 ## [Unreleased] — branch `ai-visibility-updates`: AI visibility and pricing updates
 
 - Programmatic SEO now has a 6-month minimum: "£3,000 build, then £1,000/month. 6-month minimum, then rolling monthly. You keep every page built." (`/pricing`, FAQ, shared prices note).
